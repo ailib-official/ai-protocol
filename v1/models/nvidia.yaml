@@ -14,9 +14,24 @@ models:
     display_name: "Nemotron 3 Ultra 550B MoE"
     verification:
       status: verified
-      verified_at: "2026-07-08"
+      verified_at: "2026-12-14"
       source: "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b"
-      notes: "550B MoE flagship, 1M context, agentic reasoning"
+      notes: >-
+        NIM wire id `nvidia/nemotron-3-ultra-550b-a55b` (GET /v1/models 2026-12).
+        Non-stream chat may return empty `content` with `tool_calls` only —
+        clients must parse `choices[0].message.tool_calls`. ZS-ML logical init
+        id `nvidia/nvidia/nemotron-3-ultra-550b-a55b` maps here (VelaClaw E5c); do
+        not send double `nvidia/` prefix on the HTTP `model` field.
+  # ZS-ML / AiClient::new alias (same wire id as key above).
+  "nvidia/nvidia/nemotron-3-ultra-550b-a55b":
+    provider: nvidia
+    model_id: "nvidia/nemotron-3-ultra-550b-a55b"
+    display_name: "Nemotron 3 Ultra 550B MoE (ZS-ML logical)"
+    verification:
+      status: verified
+      verified_at: "2026-12-14"
+      source: "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b"
+      notes: "Registry alias for nvidia/nvidia/… logical ids; wire model_id unchanged."
     context_window: 1000000
     capabilities: [chat, vision, tools, streaming, agentic, parallel_tools, reasoning]
     status: active
@@ -56,9 +71,18 @@ models:
     display_name: "Nemotron 3 Nano Omni 30B Reasoning"
     verification:
       status: verified
-      verified_at: "2026-07-08"
+      verified_at: "2026-12-14"
       source: "https://build.nvidia.com/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
-      notes: "Omni-modal (vision/video/audio/text) + reasoning"
+      notes: "Omni-modal (vision/video/audio/text) + reasoning; on NIM catalog 2026-12"
+  "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning":
+    provider: nvidia
+    model_id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+    display_name: "Nemotron 3 Nano Omni 30B Reasoning (ZS-ML logical)"
+    verification:
+      status: verified
+      verified_at: "2026-12-14"
+      source: "https://build.nvidia.com/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+      notes: "ZS-ML alias for trial E2E `VELACLAW_E2E_MODEL` / VelaClaw fast route."
     context_window: 131072
     capabilities: [chat, vision, tools, streaming, reasoning]
     status: active

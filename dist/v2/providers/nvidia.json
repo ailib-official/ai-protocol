@@ -293,8 +293,10 @@
         "context_window": 128000,
         "max_output_tokens": 8192,
         "verification": {
-          "status": "operational",
-          "source": "provider_catalog"
+          "status": "deprecated",
+          "source": "api_probe",
+          "verified_at": "2026-12-14",
+          "notes": "Absent from NIM GET /v1/models on this account; chat returns HTTP 410 Gone (2026-12). Prefer nvidia/nemotron-3-ultra-550b-a55b or nvidia/nemotron-3-nano-omni-30b-a3b-reasoning."
         }
       },
       "nvidia/llama-3.1-nemotron-ultra-253b-v1": {
